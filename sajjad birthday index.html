@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sajjad 👑</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #080808;
+  color: #f5d77b;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(circle, #29200b, #050505 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.crown {
+  font-size: 85px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px gold); }
+  to { filter: drop-shadow(0 0 30px gold); }
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  color: #f8d879;
+  text-shadow: 0 0 20px #b8860b;
+  margin: 20px 0;
+}
+
+button {
+  background: linear-gradient(135deg,#f8e29b,#b8860b,#f8e29b);
+  color: #171000;
+  padding: 14px 28px;
+  border: 1px solid #ffe8a1;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 12px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 25px gold;
+}
+
+#main {
+  display: none;
+  padding: 35px 15px;
+}
+
+.name {
+  font-size: clamp(45px, 10vw, 75px);
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: #ffe39a;
+  text-shadow: 0 0 25px #d4a017;
+  margin: 15px;
+}
+
+.subtitle {
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #d8bd7b;
+}
+
+.cake {
+  font-size: 100px;
+  margin: 25px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-13px); }
+}
+
+.card {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 28px 20px;
+  background: linear-gradient(145deg,#191919,#080808);
+  border: 1px solid #b8860b;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #b8860b22;
+}
+
+.card h2 {
+  color: #ffdf88;
+  margin-bottom: 18px;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #f0e0b5;
+}
+
+#surprise {
+  display: none;
+  font-size: 21px;
+  line-height: 1.8;
+  margin-top: 22px;
+  color: #ffe59c;
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #b8860b;
+}
+
+.gallery img:last-child {
+  grid-column: 1 / -1;
+}
+
+.float {
+  position: fixed;
+  bottom: -100px;
+  font-size: 35px;
+  animation: floatUp 10s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh) rotate(30deg); }
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+footer {
+  padding: 35px 10px;
+  color: #c7a34d;
+  letter-spacing: 2px;
+}
+
+@media(max-width:480px) {
+  #main { padding: 25px 12px; }
+  .card { padding: 22px 15px; }
+  .message { font-size: 16px; }
+  .gallery img { height: 135px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Opening screen -->
+<div id="opening">
+  <div class="crown">👑</div>
+  <h1>A Royal Celebration</h1>
+  <p style="color:#e7d09b;line-height:1.8">
+    A special day deserves a special celebration.
+    <br>
+    Something beautiful is waiting for you...
+  </p>
+  <button onclick="openBirthday()">OPEN YOUR SURPRISE ✨</button>
+</div>
+
+<!-- Birthday website -->
+<div id="main">
+
+  <div class="crown">👑</div>
+
+  <p class="subtitle">A DAY TO REMEMBER</p>
+
+  <h1>HAPPY BIRTHDAY</h1>
+
+  <div class="name">SAJJAD</div>
+
+  <p class="subtitle">
+    THE LEGEND • THE KING • THE STAR
+  </p>
+
+  <div class="cake">🎂</div>
+
+  <div class="card">
+    <h2>✨ A Royal Birthday Wish ✨</h2>
+
+    <p class="message">
+      Dear Sajjad,
+
+      <br><br>
+
+      May your life be filled with success,
+      happiness, strength and endless opportunities.
+
+      May every new chapter bring you closer
+      to your dreams.
+
+      May you always have the courage to achieve
+      greatness and the wisdom to enjoy every moment.
+
+      <br><br>
+
+      Keep shining, keep smiling and keep being
+      the amazing person you are.
+
+      <br><br>
+
+      Wishing you a lifetime of greatness!
+
+      <br><br>
+      🖤 HAPPY BIRTHDAY SAJJAD! 🖤
+    </p>
+
+    <button onclick="showSurprise()">
+      🎁 UNLOCK SPECIAL MESSAGE
+    </button>
+
+    <div id="surprise">
+      👑 YOU ARE ONE OF A KIND! 👑
+      <br><br>
+      May your dreams become reality,
+      your efforts turn into success,
+      and your future shine brighter than gold.
+      <br><br>
+      ALWAYS STAY BLESSED! 🖤
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📸 Golden Memories</h2>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700"
+      alt="Birthday celebration">
+
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700"
+      alt="Birthday cake">
+
+      <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=700"
+      alt="Birthday party">
+    </div>
+
+    <p style="margin-top:15px;color:#d6bc7d">
+      Every moment deserves to be remembered.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Birthday Music</h2>
+    <p style="margin:15px;color:#e7d09b">
+      Let the celebration begin!
+    </p>
+
+    <audio id="music" loop>
+      <source src="birthday-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+      ▶ PLAY MUSIC
+    </button>
+  </div>
+
+  <footer>
+    MADE WITH 🖤 FOR SAJJAD
+    <br><br>
+    👑 A ROYAL BIRTHDAY CELEBRATION 👑
+  </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let active = false;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function createConfetti() {
+  pieces = Array.from({length:180},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*7+3,
+    speed:Math.random()*3+1.5,
+    color:["#FFD700","#F5DEB3","#FFFFFF","#B8860B"]
+      [Math.floor(Math.random()*4)],
+    rotation:Math.random()*360
+  }));
+}
+
+function animate() {
+  if(!active) return;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+    p.y += p.speed;
+    p.rotation += 3;
+
+    if(p.y>canvas.height){
+      p.y=-10;
+      p.x=Math.random()*canvas.width;
+    }
+
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation*Math.PI/180);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+    ctx.restore();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+function startConfetti() {
+  if(active) return;
+  createConfetti();
+  active=true;
+  animate();
+}
+
+function createBalloons() {
+  ["🎈","✨","🎈","👑","🎈","⭐"].forEach((emoji,i)=>{
+    const el=document.createElement("div");
+    el.className="float";
+    el.textContent=emoji;
+    el.style.left=(i*17+3)+"%";
+    el.style.animationDelay=(i*1.2)+"s";
+    document.body.appendChild(el);
+  });
+}
+
+function openBirthday() {
+  document.getElementById("opening").style.display="none";
+  document.getElementById("main").style.display="block";
+  startConfetti();
+  createBalloons();
+}
+
+function showSurprise() {
+  document.getElementById("surprise").style.display="block";
+  startConfetti();
+}
+
+function toggleMusic() {
+  const music=document.getElementById("music");
+  const btn=document.getElementById("musicBtn");
+
+  if(music.paused) {
+    music.play().then(()=>{
+      btn.textContent="⏸ PAUSE MUSIC";
+    }).catch(()=>{
+      alert("Please add birthday-music.mp3 to the same folder.");
+    });
+  } else {
+    music.pause();
+    btn.textContent="▶ PLAY MUSIC";
+  }
+}
+</script>
+
+</body>
+</html>
